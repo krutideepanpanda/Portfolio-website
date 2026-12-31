@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><meta name="robots" content="noindex" />
+  <title>House Party · Game room</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #18162a;
+      color: #fff8ed;
+      font: 17px/1.45 system-ui;
+    }
+    main {
+      max-width: 760px;
+      margin: auto;
+      padding: 24px 16px 60px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #d5ff71;
+      border-bottom: 1px solid #ffffff30;
+      padding-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(38px, 8vw, 76px);
+      letter-spacing: -0.055em;
+      line-height: 1;
+      margin: 32px 0 20px;
+    }
+    article,
+    details {
+      background: #29263f;
+      border-radius: 20px;
+      padding: 18px;
+      margin: 14px 0;
+    }
+    p {
+      color: #d3cfe8;
+    }
+    button,
+    input,
+    select,
+    textarea {
+      border: 0;
+      border-radius: 13px;
+      padding: 13px;
+      font: inherit;
+      max-width: 100%;
+      margin: 4px 0;
+    }
+    input,
+    textarea,
+    select {
+      width: 100%;
+      background: #faf6ff;
+      color: #211938;
+    }
+    button {
+      cursor: pointer;
+      background: #d5ff71;
+      color: #19152a;
+      font-weight: 750;
+      margin-right: 5px;
+    }
+    button:hover {
+      filter: brightness(0.9);
+    }
+    :focus-visible {
+      outline: 3px solid #fb99ec;
+      outline-offset: 2px;
+    }
+    button.alt {
+      background: #44405e;
+      color: white;
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+    }
+    input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      vertical-align: middle;
+    }
+    small {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 205px), 1fr));
+      gap: 12px;
+    }
+    section button {
+      text-align: left;
+      background: var(--c);
+      margin: 0;
+      min-height: 155px;
+      font-size: 23px;
+      letter-spacing: -0.04em;
+      padding: 18px;
+      border-radius: 22px;
+    }
+    section small {
+      letter-spacing: 0;
+    }
+    b {
+      font-size: 32px;
+      display: block;
+    }
+    canvas,
+    video {
+      width: 100%;
+      max-width: 430px;
+      display: block;
+      margin: 12px auto;
+      border-radius: 10px;
+    }
+    output,
+    time {
+      color: #ffcb71;
+      font-weight: bold;
+      display: block;
+    }
+    time {
+      font-size: 32px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+    #view {
+      overflow-wrap: anywhere;
+    }
+  </style>
+  <main>
+    <header>✳ HOUSE PARTY <small>GAME ROOM</small></header>
+    <output role="status"></output>
+    <div id="view"></div>
+  </main>
+  <script src="app.js"></script>
+</html>

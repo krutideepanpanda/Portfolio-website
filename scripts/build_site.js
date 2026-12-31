@@ -49,6 +49,12 @@ fs.rmSync(output, { recursive: true, force: true });
 fs.mkdirSync(output, { recursive: true });
 rootFiles.forEach((name) => copyFile(path.join(root, name), path.join(output, name)));
 const {manifest} = require('../Codex/build.cjs').buildCodex(root, output);
+copyTree(path.join(root, 'party/public'), path.join(output, 'party'));
+require('esbuild').buildSync({
+  entryPoints: [path.join(root, 'party/main.ts')],
+  outfile: path.join(output, 'party/app.js'),
+  bundle: true, minify: true, target: 'es2022'
+});
 copyTree(path.join(root, 'Antigravity'), path.join(output, 'Antigravity'), new Set(['md-loader.js']));
 
 const postsPath = path.join(root, 'Blog', 'posts.json');
