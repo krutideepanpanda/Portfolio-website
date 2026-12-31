@@ -1,8 +1,10 @@
 const puppeteer = require("puppeteer"),
   assert = require("node:assert/strict");
-const url = require("node:url").pathToFileURL(
-  require("node:path").resolve("_site/party/index.html"),
-).href;
+const url =
+  process.env.PARTY_URL ||
+  require("node:url").pathToFileURL(
+    require("node:path").resolve("_site/party/index.html"),
+  ).href;
 (async () => {
   const browser = await puppeteer.launch({ headless: true });
   try {

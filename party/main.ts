@@ -334,10 +334,18 @@ function newRound() {
   } else if (clip) {
     prompt = "Name the song playing on the host phone.";
     playClip();
-  } else
-    [prompt, answer] =
-      Object.values(bank)[category][level === 3 ? round - 1 : level].split("|");
+  } else {
+    const difficulty = level === 3 ? round - 1 : level;
+    const key = category * 3 + difficulty;
+    if (!questions[key]?.length) {
+      questions[key] = shuffle(
+        Object.values(bank)[category].filter((_, i) => i % 3 === difficulty),
+      );
+    }
+    [prompt, answer] = questions[key].pop()!.split("|");
+  }
 }
+const questions: string[][] = [];
 function playClip() {
   const sound = clip!;
   sound.currentTime = 0;
